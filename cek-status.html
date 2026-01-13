@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Status - BansosPeduli</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-hand-holding-heart"></i> Bansos<span>Peduli</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="layanan.html">Layanan</a></li>
+            <li><a href="cek-status.html" class="active">Cek Status</a></li>
+            <li><a href="bantuan.html">Bantuan</a></li>
+        </ul>
+    </nav>
+
+    <section class="section">
+        <div class="container-small">
+            <div class="glass-form">
+                <i class="fas fa-search-location fa-3x" style="color: var(--primary); margin-bottom: 20px;"></i>
+                <h2>Cek Penerima Bansos</h2>
+                <p>Silakan masukkan NIK KTP Anda untuk verifikasi data.</p>
+                <div class="input-group">
+                    <input type="text" id="nikInput" placeholder="Contoh: 3201xxxxxxxxxxxx">
+                    <button onclick="prosesCek()" class="btn-search">Cari Data</button>
+                </div>
+                <div id="loader" class="hidden"><br><i class="fas fa-spinner fa-spin"></i> Mencari data...</div>
+                <div id="result" class="status-box hidden">
+                    <p><strong>Hasil Ditemukan!</strong><br>NIK Anda terdaftar sebagai penerima manfaat tahun 2026.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function prosesCek() {
+            document.getElementById('loader').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                document.getElementById('result').classList.remove('hidden');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

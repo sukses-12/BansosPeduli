@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BansosPeduli - Portal Bantuan Sosial</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-hand-holding-heart"></i> Bansos<span>Peduli</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="layanan.html">Layanan</a></li>
+            <li><a href="cek-status.html">Cek Status</a></li>
+            <li><a href="bantuan.html">Bantuan</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">Program Resmi Pemerintah 2026</span>
+            <h1>Membangun Negeri dengan <br><span>Kepedulian Sosial</span></h1>
+            <p>Akses cepat dan transparan untuk berbagai program bantuan sosial masyarakat Indonesia.</p>
+            <div class="hero-btns">
+                <a href="cek-status.html" class="btn btn-primary">Cek Penerima</a>
+                <a href="bantuan.html" class="btn btn-outline">Lihat Program</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="layanan" class="section">
+        <div class="section-header">
+            <h2>Program Bantuan Kami</h2>
+            <p>Berbagai kategori bantuan untuk meringankan beban ekonomi masyarakat.</p>
+        </div>
+        <div class="card-grid">
+            <div class="feature-card">
+                <i class="fas fa-box-open"></i>
+                <h3>Bansos Sembako</h3>
+                <p>Penyaluran bahan pangan pokok untuk keluarga pra-sejahtera.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>PIP Sekolah</h3>
+                <p>Bantuan tunai pendidikan untuk siswa dari keluarga kurang mampu.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-hospital-user"></i>
+                <h3>KIS / PBI</h3>
+                <p>Jaminan kesehatan gratis untuk akses medis yang layak.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="cek" class="section bg-light">
+        <div class="container-small">
+            <div class="glass-form">
+                <h2>Cek Status Anda</h2>
+                <div class="input-group">
+                    <input type="text" id="nikInput" placeholder="Masukkan 16 Digit NIK Anda...">
+                    <button onclick="simulasiCek()" class="btn-search">Cek Sekarang</button>
+                </div>
+                <div id="result" class="status-box hidden">
+                    <p id="statusText"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="section">
+        <div class="contact-wrapper">
+            <div class="contact-card">
+                <i class="fas fa-headset"></i>
+                <h3>Butuh Bantuan?</h3>
+                <p>Hubungi layanan pengaduan kami yang tersedia 24/7.</p>
+                <a href="https://wa.me/1234567" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Chat WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Kementerian Sosial RI - Dibuat untuk Indonesia</p>
+    </footer>
+
+    <script>
+        function simulasiCek() {
+            const nik = document.getElementById('nikInput').value;
+            const res = document.getElementById('result');
+            const text = document.getElementById('statusText');
+            
+            if(nik.length < 16) {
+                alert("Mohon masukkan 16 digit NIK yang valid");
+                return;
+            }
+            
+            res.classList.remove('hidden');
+            text.innerHTML = "🔍 Sedang mencari data NIK: " + nik + "...<br><strong>Hasil: Anda Terdaftar sebagai Penerima PKH 2026.</strong>";
+        }
+    </script>
+</body>
+</html>
